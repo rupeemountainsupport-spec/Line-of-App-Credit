@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,9 +24,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.components.ShieldIllustration
-import com.example.ui.theme.IndigoDark
-import com.example.ui.theme.IndigoPrimary
+import com.example.ui.components.GaugeIllustration
+import com.example.ui.theme.NavyDark
+import com.example.ui.theme.NavyPrimary
 import kotlinx.coroutines.delay
 
 @Composable
@@ -58,7 +57,7 @@ fun SplashScreen(
       .fillMaxSize()
       .background(
         Brush.verticalGradient(
-          listOf(IndigoPrimary, IndigoDark)
+          listOf(NavyPrimary, NavyDark)
         )
       ),
     contentAlignment = Alignment.Center
@@ -67,12 +66,12 @@ fun SplashScreen(
       horizontalAlignment = Alignment.CenterHorizontally,
       modifier = Modifier.alpha(alphaAnim)
     ) {
-      ShieldIllustration(size = 96.dp)
+      GaugeIllustration(size = 96.dp)
       Spacer(modifier = Modifier.height(24.dp))
       Text(
-        text = "CreditNest",
+        text = "Line of App Credit",
         color = MaterialTheme.colorScheme.onPrimary,
-        fontSize = 36.sp,
+        fontSize = 32.sp,
         fontWeight = FontWeight.Bold
       )
       Spacer(modifier = Modifier.height(8.dp))

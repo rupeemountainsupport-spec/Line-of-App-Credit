@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,7 +27,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -37,16 +35,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.theme.IndigoPrimary
-import com.example.ui.theme.TealAccent
+import com.example.ui.theme.GreenAccent
+import com.example.ui.theme.NavyPrimary
 import kotlin.math.roundToInt
 
-// NOTE: In production release, CreditNest operates under a licensed lending partner (RBI-registered NBFC/bank),
-// complying strictly with Digital Lending Guidelines and transparent KYC/APR disclosures.
+// NOTE: In production release, Line of App Credit operates under a licensed lending partner (RBI-registered NBFC/bank),
+// complying strictly with Digital Lending Guidelines, real KYC/OTP providers, and transparent fee/APR disclosures.
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,7 +96,7 @@ fun LoanCalculatorScreen(
             text = "₹%,d".format(amount),
             fontSize = 32.sp,
             fontWeight = FontWeight.Bold,
-            color = IndigoPrimary,
+            color = NavyPrimary,
             modifier = Modifier.testTag("withdraw_amount_text")
           )
 
@@ -121,7 +120,7 @@ fun LoanCalculatorScreen(
             text = "$tenure Days",
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            color = TealAccent
+            color = GreenAccent
           )
 
           Spacer(modifier = Modifier.height(8.dp))
@@ -151,9 +150,9 @@ fun LoanCalculatorScreen(
           Spacer(modifier = Modifier.height(12.dp))
 
           BreakdownRow("Principal Amount", "₹%,d".format(amount))
-          BreakdownRow("Interest (APR 18.25%)", "₹%.2f".format(interest))
+          BreakdownRow("Interest (Max APR 18.25%)", "₹%.2f".format(interest))
           BreakdownRow("Processing Fee (1%)", "₹%.2f".format(processingFee))
-          BreakdownRow("Total Repayment", "₹%.2f".format(totalRepayment), isBold = true, color = IndigoPrimary)
+          BreakdownRow("Total Repayment", "₹%.2f".format(totalRepayment), isBold = true, color = NavyPrimary)
         }
       }
 
@@ -169,8 +168,8 @@ fun LoanCalculatorScreen(
           modifier = Modifier.testTag("review_charges_checkbox")
         )
         Text(
-          text = "I have reviewed all charges, APR, and repayment terms.",
-          fontSize = 13.sp,
+          text = "I reviewed all charges",
+          fontSize = 14.sp,
           color = MaterialTheme.colorScheme.onBackground
         )
       }
@@ -185,7 +184,7 @@ fun LoanCalculatorScreen(
           .height(52.dp)
           .testTag("confirm_withdraw_button"),
         shape = RoundedCornerShape(26.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = IndigoPrimary)
+        colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary)
       ) {
         Text("Confirm & Disburse", fontSize = 16.sp, fontWeight = FontWeight.Bold)
       }

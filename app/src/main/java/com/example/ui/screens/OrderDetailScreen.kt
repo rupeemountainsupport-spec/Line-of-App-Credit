@@ -31,8 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.Order
-import com.example.ui.theme.IndigoPrimary
-import com.example.ui.theme.TealAccent
+import com.example.ui.theme.GreenAccent
+import com.example.ui.theme.NavyPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -72,7 +72,7 @@ fun OrderDetailScreen(
             horizontalArrangement = Arrangement.SpaceBetween
           ) {
             Text("Status", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-            Text(order.status, fontWeight = FontWeight.Bold, color = if (order.status == "Active") TealAccent else IndigoPrimary)
+            Text(order.status, fontWeight = FontWeight.Bold, color = if (order.status == "Active") GreenAccent else NavyPrimary)
           }
           Spacer(modifier = Modifier.height(12.dp))
           Row(
@@ -108,7 +108,7 @@ fun OrderDetailScreen(
           BreakdownRow("Principal Amount", "₹%,d".format(order.amount))
           BreakdownRow("Interest (APR ${order.apr}%)", "₹%.2f".format(order.interest))
           BreakdownRow("Processing Fee", "₹%,d".format(order.processingFee))
-          BreakdownRow("Total Repayment", "₹%.2f".format(order.totalRepayment), isBold = true, color = IndigoPrimary)
+          BreakdownRow("Total Repayment", "₹%.2f".format(order.totalRepayment), isBold = true, color = NavyPrimary)
         }
       }
 
@@ -122,7 +122,7 @@ fun OrderDetailScreen(
             .height(52.dp)
             .testTag("repay_now_button"),
           shape = RoundedCornerShape(26.dp),
-          colors = ButtonDefaults.buttonColors(containerColor = TealAccent)
+          colors = ButtonDefaults.buttonColors(containerColor = GreenAccent)
         ) {
           Text("Repay Now (Mock UPI)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }

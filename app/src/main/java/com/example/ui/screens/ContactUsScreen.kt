@@ -37,15 +37,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.FaqItem
-import com.example.ui.theme.IndigoPrimary
+import com.example.ui.theme.NavyPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ContactUsScreen(onBackClick: () -> Unit) {
   val faqs = listOf(
     FaqItem("How do I increase my credit limit?", "Your credit limit increases automatically as you make timely repayments and maintain good financial health."),
-    FaqItem("What are the interest rates?", "Interest rate is 0.05% per day (APR 18.25%), calculated strictly on the utilized amount."),
-    FaqItem("How do I repay my active loan?", "Go to the Repay tab in the bottom navigation and click Repay Now on any active order.")
+    FaqItem("What are the interest rates?", "Interest rate is 0.05% per day (Max APR 18.25%), calculated strictly on the utilized amount."),
+    FaqItem("How do I repay my active loan?", "Go to the Orders tab in the bottom navigation and click Repay Now on any active order.")
   )
 
   Scaffold(
@@ -69,15 +69,15 @@ fun ContactUsScreen(onBackClick: () -> Unit) {
     ) {
       Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
       ) {
         Column(modifier = Modifier.padding(20.dp)) {
-          Text("Customer Support", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = IndigoPrimary)
+          Text("Customer Support", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = NavyPrimary)
           Spacer(modifier = Modifier.height(16.dp))
 
           Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Schedule, contentDescription = "Hours", tint = IndigoPrimary)
+            Icon(Icons.Default.Schedule, contentDescription = "Hours", tint = NavyPrimary)
             Spacer(modifier = Modifier.padding(horizontal = 8.dp))
             Column {
               Text("Support Hours", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
@@ -88,11 +88,11 @@ fun ContactUsScreen(onBackClick: () -> Unit) {
           Spacer(modifier = Modifier.height(16.dp))
 
           Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Default.Email, contentDescription = "Email", tint = IndigoPrimary)
+            Icon(Icons.Default.Email, contentDescription = "Email", tint = NavyPrimary)
             Spacer(modifier = Modifier.padding(horizontal = 8.dp))
             Column {
               Text("Support Email", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-              Text("help@creditnest.net", fontWeight = FontWeight.Medium)
+              Text("help@lineofappcredit.net", fontWeight = FontWeight.Medium)
             }
           }
         }
@@ -119,7 +119,7 @@ fun FaqAccordionItem(faq: FaqItem) {
     modifier = Modifier
       .fillMaxWidth()
       .clickable { expanded = !expanded },
-    shape = RoundedCornerShape(12.dp),
+    shape = RoundedCornerShape(16.dp),
     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
   ) {
     Column(modifier = Modifier.padding(16.dp)) {

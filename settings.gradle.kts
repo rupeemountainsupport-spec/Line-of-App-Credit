@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "CreditNest"
+rootProject.name = "Line of App Credit"
 
 include(":app")

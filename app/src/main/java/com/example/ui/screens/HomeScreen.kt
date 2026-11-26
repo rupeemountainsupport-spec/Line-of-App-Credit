@@ -45,10 +45,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.User
+import com.example.ui.components.GaugeIllustration
 import com.example.ui.components.WalletIllustration
 import com.example.ui.theme.AmberHighlight
-import com.example.ui.theme.IndigoPrimary
-import com.example.ui.theme.TealAccent
+import com.example.ui.theme.GreenAccent
+import com.example.ui.theme.NavyPrimary
 
 @Composable
 fun HomeScreen(
@@ -75,7 +76,7 @@ fun HomeScreen(
           selected = false,
           onClick = onNavigateOrders,
           icon = { Icon(Icons.Default.ReceiptLong, contentDescription = "Orders") },
-          label = { Text("Repay") },
+          label = { Text("Orders") },
           modifier = Modifier.testTag("nav_orders")
         )
         NavigationBarItem(
@@ -93,14 +94,14 @@ fun HomeScreen(
         .fillMaxSize()
         .background(
           Brush.verticalGradient(
-            listOf(Color(0xFFE8F5E9), bgCol)
+            listOf(Color(0xFFD6E4FF), bgCol)
           )
         )
         .padding(paddingValues)
         .verticalScroll(rememberScrollState())
         .padding(16.dp)
     ) {
-      // Top Greeting Row
+      // Top Greeting & Support Row
       Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -115,7 +116,7 @@ fun HomeScreen(
           )
           val maskedPhone = if (user.phone.length == 10) {
             "+91 ${user.phone.take(3)}****${user.phone.takeLast(2)}"
-          } else "+91 8879290965"
+          } else "+91 232****434"
           Text(
             text = maskedPhone,
             fontSize = 14.sp,
@@ -135,7 +136,7 @@ fun HomeScreen(
             Icon(
               Icons.Default.HeadsetMic,
               contentDescription = "Support",
-              tint = IndigoPrimary
+              tint = NavyPrimary
             )
           }
         }
@@ -158,23 +159,26 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
           ) {
-            Column {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              GaugeIllustration(size = 32.dp)
+              Spacer(modifier = Modifier.width(8.dp))
               Text(
-                text = "CreditNest",
+                text = "Line of App Credit",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
-                color = IndigoPrimary
-              )
-              Text(
-                text = "Maximum credit limit",
-                fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                color = NavyPrimary
               )
             }
-            WalletIllustration(size = 56.dp)
+            WalletIllustration(size = 48.dp)
           }
 
-          Spacer(modifier = Modifier.height(16.dp))
+          Spacer(modifier = Modifier.height(12.dp))
+
+          Text(
+            text = "Maximum credit limit",
+            fontSize = 12.sp,
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+          )
 
           val limitStr = "₹%,d".format(user.approvedLimit)
           Text(
@@ -187,58 +191,67 @@ fun HomeScreen(
 
           Spacer(modifier = Modifier.height(16.dp))
 
-          Row(
+          // Two-column box: Interest and Period
+          Surface(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.background
           ) {
-            Column {
-              Text("Low interest", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-              Text("0.05%/day", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TealAccent)
-            }
-            Column {
-              Text("Period", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
-              Text("365 days", fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+            Row(
+              modifier = Modifier.padding(12.dp),
+              horizontalArrangement = Arrangement.SpaceAround
+            ) {
+              Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Interest", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                Text("0.05%/day", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = GreenAccent)
+              }
+              Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Period", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f))
+                Text("365 days", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
+              }
             }
           }
 
           Spacer(modifier = Modifier.height(16.dp))
 
-          // Honest status chip
-          Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = AmberHighlight.copy(alpha = 0.2f)
-          ) {
-            Text(
-              text = "Subject to eligibility check",
-              fontSize = 12.sp,
-              fontWeight = FontWeight.Medium,
-              color = Color(0xFFB45309),
-              modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-            )
-          }
-
-          Spacer(modifier = Modifier.height(20.dp))
-
-          Button(
-            onClick = {
-              if (user.kycStep >= 3) {
-                onWithdrawClick()
-              } else {
-                onApplyClick()
-              }
-            },
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(52.dp)
-              .testTag("apply_withdraw_button"),
-            shape = RoundedCornerShape(26.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = IndigoPrimary)
-          ) {
-            Text(
-              text = if (user.kycStep >= 3) "Withdraw Now" else "Apply Now",
-              fontSize = 16.sp,
-              fontWeight = FontWeight.Bold
-            )
+          Box(modifier = Modifier.fillMaxWidth()) {
+            Button(
+              onClick = {
+                if (user.kycStep >= 3) {
+                  onWithdrawClick()
+                } else {
+                  onApplyClick()
+                }
+              },
+              modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .testTag("apply_withdraw_button"),
+              shape = RoundedCornerShape(26.dp),
+              colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary)
+            ) {
+              Text(
+                text = if (user.kycStep >= 3) "Withdraw Now" else "Apply Now",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold
+              )
+            }
+            // Small badge overlay
+            Surface(
+              shape = RoundedCornerShape(6.dp),
+              color = AmberHighlight,
+              modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(end = 12.dp, top = (-10).dp)
+            ) {
+              Text(
+                text = "Subject to eligibility",
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+              )
+            }
           }
 
           Spacer(modifier = Modifier.height(12.dp))
@@ -250,7 +263,7 @@ fun HomeScreen(
             Icon(
               Icons.Default.Security,
               contentDescription = "Secure",
-              tint = TealAccent,
+              tint = GreenAccent,
               modifier = Modifier.size(16.dp)
             )
             Spacer(modifier = Modifier.width(4.dp))
@@ -287,11 +300,11 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.SpaceAround,
             verticalAlignment = Alignment.CenterVertically
           ) {
-            StepIndicator(stepNumber = "1", label = "Fill info", isDone = user.kycStep >= 1)
+            StepIndicator(stepNumber = "1", label = "Fill in info", isDone = user.kycStep >= 1)
             Text("--->", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
-            StepIndicator(stepNumber = "2", label = "Eligibility", isDone = user.kycStep >= 2)
+            StepIndicator(stepNumber = "2", label = "Eligibility check", isDone = user.kycStep >= 2)
             Text("--->", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f))
-            StepIndicator(stepNumber = "3", label = "Get Credit", isDone = user.kycStep >= 3)
+            StepIndicator(stepNumber = "3", label = "Get credit", isDone = user.kycStep >= 3)
           }
         }
       }
@@ -306,19 +319,19 @@ fun StepIndicator(stepNumber: String, label: String, isDone: Boolean) {
       modifier = Modifier
         .size(36.dp)
         .clip(CircleShape)
-        .background(if (isDone) TealAccent else IndigoPrimary.copy(alpha = 0.2f)),
+        .background(if (isDone) GreenAccent else NavyPrimary.copy(alpha = 0.2f)),
       contentAlignment = Alignment.Center
     ) {
       Text(
         text = stepNumber,
-        color = if (isDone) Color.White else IndigoPrimary,
+        color = if (isDone) Color.White else NavyPrimary,
         fontWeight = FontWeight.Bold
       )
     }
     Spacer(modifier = Modifier.height(4.dp))
     Text(
       text = label,
-      fontSize = 12.sp,
+      fontSize = 11.sp,
       color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f)
     )
   }

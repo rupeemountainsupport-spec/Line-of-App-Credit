@@ -50,8 +50,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.User
-import com.example.ui.theme.IndigoPrimary
-import com.example.ui.theme.TealAccent
+import com.example.ui.components.WalletIllustration
+import com.example.ui.theme.GreenAccent
+import com.example.ui.theme.NavyPrimary
 
 @Composable
 fun ProfileScreen(
@@ -71,7 +72,7 @@ fun ProfileScreen(
     AlertDialog(
       onDismissRequest = { showLogoutDialog = false },
       title = { Text("Log Out") },
-      text = { Text("Are you sure you want to log out of CreditNest?") },
+      text = { Text("Are you sure you want to log out of Line of App Credit?") },
       confirmButton = {
         TextButton(
           onClick = {
@@ -95,7 +96,7 @@ fun ProfileScreen(
     AlertDialog(
       onDismissRequest = { showUpdateDialog = false },
       title = { Text("Check Update") },
-      text = { Text("You are currently using the latest version of CreditNest (v1.0).") },
+      text = { Text("You are currently using the latest version of Line of App Credit (v1.0).") },
       confirmButton = {
         TextButton(onClick = { showUpdateDialog = false }) {
           Text("OK")
@@ -117,7 +118,7 @@ fun ProfileScreen(
           selected = false,
           onClick = onNavigateOrders,
           icon = { Icon(Icons.Default.ReceiptLong, contentDescription = "Orders") },
-          label = { Text("Repay") }
+          label = { Text("Orders") }
         )
         NavigationBarItem(
           selected = true,
@@ -137,42 +138,48 @@ fun ProfileScreen(
       verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
       item {
-        // User Header Card
+        // User Header Card with round logo avatar, masked phone +91 232****434, and wallet illustration
         Card(
           modifier = Modifier.fillMaxWidth(),
-          shape = RoundedCornerShape(16.dp),
-          colors = CardDefaults.cardColors(containerColor = IndigoPrimary)
+          shape = RoundedCornerShape(20.dp),
+          colors = CardDefaults.cardColors(containerColor = NavyPrimary)
         ) {
           Row(
-            modifier = Modifier.padding(20.dp),
+            modifier = Modifier
+              .fillMaxWidth()
+              .padding(20.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
           ) {
-            Surface(
-              modifier = Modifier.size(60.dp),
-              shape = CircleShape,
-              color = TealAccent
-            ) {
-              Box(contentAlignment = Alignment.Center) {
-                Icon(Icons.Default.Person, contentDescription = "Avatar", tint = Color.White, modifier = Modifier.size(32.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Surface(
+                modifier = Modifier.size(60.dp),
+                shape = CircleShape,
+                color = GreenAccent
+              ) {
+                Box(contentAlignment = Alignment.Center) {
+                  Icon(Icons.Default.Person, contentDescription = "Avatar", tint = Color.White, modifier = Modifier.size(32.dp))
+                }
+              }
+              Spacer(modifier = Modifier.width(16.dp))
+              Column {
+                Text(
+                  text = user.fullName.ifEmpty { "Valued Customer" },
+                  fontSize = 18.sp,
+                  fontWeight = FontWeight.Bold,
+                  color = Color.White
+                )
+                val maskedPhone = if (user.phone.length == 10) {
+                  "+91 ${user.phone.take(3)}****${user.phone.takeLast(3)}"
+                } else "+91 232****434"
+                Text(
+                  text = maskedPhone,
+                  fontSize = 14.sp,
+                  color = Color.White.copy(alpha = 0.8f)
+                )
               }
             }
-            Spacer(modifier = Modifier.width(16.dp))
-            Column {
-              Text(
-                text = user.fullName.ifEmpty { "Valued Customer" },
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-              )
-              val maskedPhone = if (user.phone.length == 10) {
-                "+91 ${user.phone.take(3)}****${user.phone.takeLast(2)}"
-              } else "+91 8879290965"
-              Text(
-                text = maskedPhone,
-                fontSize = 14.sp,
-                color = Color.White.copy(alpha = 0.8f)
-              )
-            }
+            WalletIllustration(size = 56.dp)
           }
         }
       }
@@ -182,13 +189,13 @@ fun ProfileScreen(
       }
 
       item {
-        MenuItemRow(icon = Icons.Default.ReceiptLong, title = "My Orders", subtitle = "View order history", onClick = onNavigateOrders, testTag = "menu_orders")
+        MenuItemRow(icon = Icons.Default.ReceiptLong, title = "My Order", subtitle = "Order details", onClick = onNavigateOrders, testTag = "menu_orders")
       }
       item {
-        MenuItemRow(icon = Icons.Default.Info, title = "My Info", subtitle = "Profile & bank info", onClick = onNavigatePersonalInfo, testTag = "menu_info")
+        MenuItemRow(icon = Icons.Default.Info, title = "My Info", subtitle = "Profile info", onClick = onNavigatePersonalInfo, testTag = "menu_info")
       }
       item {
-        MenuItemRow(icon = Icons.Default.CardGiftcard, title = "Coupons", subtitle = "View available vouchers", onClick = {}, testTag = "menu_coupons")
+        MenuItemRow(icon = Icons.Default.CardGiftcard, title = "My Coupon", subtitle = "View my coupons", onClick = {}, testTag = "menu_coupons")
       }
       item {
         MenuItemRow(icon = Icons.Default.Lock, title = "Privacy Policy", subtitle = "Protecting your data", onClick = onNavigatePrivacy, testTag = "menu_privacy")
@@ -197,10 +204,10 @@ fun ProfileScreen(
         MenuItemRow(icon = Icons.Default.ContactSupport, title = "Contact Us", subtitle = "Get help & support", onClick = onNavigateContact, testTag = "menu_contact")
       }
       item {
-        MenuItemRow(icon = Icons.Default.SystemUpdate, title = "Check Update", subtitle = "Check for latest version", onClick = { showUpdateDialog = true }, testTag = "menu_update")
+        MenuItemRow(icon = Icons.Default.SystemUpdate, title = "Check Update", subtitle = "Check for the latest version", onClick = { showUpdateDialog = true }, testTag = "menu_update")
       }
       item {
-        MenuItemRow(icon = Icons.Default.Logout, title = "Log Out", subtitle = "Sign out of account", onClick = { showLogoutDialog = true }, testTag = "menu_logout", isRed = true)
+        MenuItemRow(icon = Icons.Default.Logout, title = "Log out", subtitle = "Sign out of account", onClick = { showLogoutDialog = true }, testTag = "menu_logout", isRed = true)
       }
     }
   }
@@ -220,7 +227,7 @@ fun MenuItemRow(
       .fillMaxWidth()
       .clickable(onClick = onClick)
       .testTag(testTag),
-    shape = RoundedCornerShape(12.dp),
+    shape = RoundedCornerShape(16.dp),
     colors = CardDefaults.cardColors(containerColor = Color.White),
     elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
   ) {
@@ -233,10 +240,10 @@ fun MenuItemRow(
       Surface(
         modifier = Modifier.size(40.dp),
         shape = CircleShape,
-        color = if (isRed) Color.Red.copy(alpha = 0.1f) else IndigoPrimary.copy(alpha = 0.1f)
+        color = if (isRed) Color.Red.copy(alpha = 0.1f) else NavyPrimary.copy(alpha = 0.1f)
       ) {
         Box(contentAlignment = Alignment.Center) {
-          Icon(icon, contentDescription = title, tint = if (isRed) Color.Red else IndigoPrimary)
+          Icon(icon, contentDescription = title, tint = if (isRed) Color.Red else NavyPrimary)
         }
       }
       Spacer(modifier = Modifier.width(16.dp))

@@ -2,7 +2,6 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,7 +16,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -35,7 +33,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.ui.components.WalletIllustration
+import com.example.ui.components.GaugeIllustration
+import com.example.ui.theme.NavyPrimary
 
 @Composable
 fun LoginScreen(
@@ -62,17 +61,17 @@ fun LoginScreen(
       horizontalAlignment = Alignment.CenterHorizontally,
       verticalArrangement = Arrangement.Center
     ) {
-      WalletIllustration(size = 80.dp)
+      GaugeIllustration(size = 80.dp)
       Spacer(modifier = Modifier.height(16.dp))
       Text(
-        text = "CreditNest",
-        fontSize = 28.sp,
+        text = "Line of App Credit",
+        fontSize = 26.sp,
         fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.primary
+        color = NavyPrimary
       )
       Text(
-        text = "Welcome to CreditNest",
-        fontSize = 16.sp,
+        text = "Welcome to Line of App Credit",
+        fontSize = 15.sp,
         color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
       )
       Spacer(modifier = Modifier.height(8.dp))
@@ -95,7 +94,7 @@ fun LoginScreen(
           onValueChange = {},
           readOnly = true,
           modifier = Modifier.width(80.dp),
-          shape = RoundedCornerShape(12.dp)
+          shape = RoundedCornerShape(16.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
         OutlinedTextField(
@@ -107,13 +106,13 @@ fun LoginScreen(
           modifier = Modifier
             .weight(1f)
             .testTag("phone_input"),
-          shape = RoundedCornerShape(12.dp)
+          shape = RoundedCornerShape(16.dp)
         )
       }
 
       Spacer(modifier = Modifier.height(16.dp))
 
-      // OTP Input Row
+      // OTP Input Row with Get code link inside
       Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
@@ -127,7 +126,7 @@ fun LoginScreen(
           modifier = Modifier
             .weight(1f)
             .testTag("otp_input"),
-          shape = RoundedCornerShape(12.dp)
+          shape = RoundedCornerShape(16.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
         Button(
@@ -136,7 +135,7 @@ fun LoginScreen(
           modifier = Modifier
             .height(56.dp)
             .testTag("get_code_button"),
-          shape = RoundedCornerShape(12.dp),
+          shape = RoundedCornerShape(16.dp),
           colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
         ) {
           Text(if (otpCountdown > 0) "${otpCountdown}s" else "Get Code")
@@ -163,11 +162,11 @@ fun LoginScreen(
           )
           Row {
             TextButton(onClick = onNavigateTerms) {
-              Text("Terms", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+              Text("Terms", fontSize = 11.sp, color = NavyPrimary)
             }
             Text(" & ", fontSize = 11.sp, modifier = Modifier.align(Alignment.CenterVertically))
             TextButton(onClick = onNavigatePrivacy) {
-              Text("Privacy Policy", fontSize = 11.sp, color = MaterialTheme.colorScheme.primary)
+              Text("Privacy Policy", fontSize = 11.sp, color = NavyPrimary)
             }
           }
         }
@@ -202,7 +201,7 @@ fun LoginScreen(
           .height(52.dp)
           .testTag("login_button"),
         shape = RoundedCornerShape(26.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+        colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary)
       ) {
         Text("Log In", fontSize = 16.sp, fontWeight = FontWeight.Bold)
       }

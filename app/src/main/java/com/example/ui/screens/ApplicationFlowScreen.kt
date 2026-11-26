@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -18,7 +20,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.HeadsetMic
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -27,6 +31,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -48,9 +53,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.User
+import com.example.ui.components.RocketIllustration
 import com.example.ui.components.ShieldIllustration
-import com.example.ui.theme.IndigoPrimary
-import com.example.ui.theme.TealAccent
+import com.example.ui.theme.AmberHighlight
+import com.example.ui.theme.GreenAccent
+import com.example.ui.theme.NavyPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,7 +66,8 @@ fun ApplicationFlowScreen(
   onSavePersonalInfo: (String, String, String, String, String, String, String, String) -> Unit,
   onSubmitKyc: (String) -> Unit,
   onFinishApplication: () -> Unit,
-  onBackClick: () -> Unit
+  onBackClick: () -> Unit,
+  onNavigateContact: () -> Unit
 ) {
   var currentStep by remember { mutableStateOf(if (user.kycStep == 0) 1 else if (user.kycStep == 1) 2 else 3) }
 
@@ -90,6 +98,11 @@ fun ApplicationFlowScreen(
           IconButton(onClick = onBackClick) {
             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
           }
+        },
+        actions = {
+          IconButton(onClick = onNavigateContact) {
+            Icon(Icons.Default.HeadsetMic, contentDescription = "Support")
+          }
         }
       )
     }
@@ -102,32 +115,16 @@ fun ApplicationFlowScreen(
         .verticalScroll(rememberScrollState()),
       horizontalAlignment = Alignment.CenterHorizontally
     ) {
-      // Progress Bar
-      val progress = when (currentStep) {
-        1 -> 0.33f
-        2 -> 0.66f
-        else -> 1f
-      }
-      LinearProgressIndicator(
-        progress = { progress },
-        modifier = Modifier
-          .fillMaxWidth()
-          .height(8.dp)
-          .clip(RoundedCornerShape(4.dp)),
-        color = TealAccent,
-      )
-
-      Spacer(modifier = Modifier.height(16.dp))
-
       when (currentStep) {
         1 -> {
           Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
           ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-              Text("Step 1: Fill In Your Details", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = IndigoPrimary)
+            Column(modifier = Modifier.padding(20.dp)) {
+              Text("Step 1: Personal & Bank Info", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = NavyPrimary)
               Spacer(modifier = Modifier.height(16.dp))
 
               OutlinedTextField(
@@ -135,7 +132,7 @@ fun ApplicationFlowScreen(
                 onValueChange = { name = it },
                 label = { Text("Full Name (as per PAN)") },
                 modifier = Modifier.fillMaxWidth().testTag("input_name"),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
               )
               Spacer(modifier = Modifier.height(12.dp))
 
@@ -144,7 +141,7 @@ fun ApplicationFlowScreen(
                 onValueChange = { dob = it },
                 label = { Text("Date of Birth (YYYY-MM-DD)") },
                 modifier = Modifier.fillMaxWidth().testTag("input_dob"),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
               )
               Spacer(modifier = Modifier.height(12.dp))
 
@@ -153,7 +150,7 @@ fun ApplicationFlowScreen(
                 onValueChange = { address = it },
                 label = { Text("Residential Address") },
                 modifier = Modifier.fillMaxWidth().testTag("input_address"),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
               )
               Spacer(modifier = Modifier.height(12.dp))
 
@@ -163,11 +160,11 @@ fun ApplicationFlowScreen(
                 label = { Text("Monthly Income (₹)") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth().testTag("input_income"),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
               )
               Spacer(modifier = Modifier.height(16.dp))
 
-              Text("Bank Account Information", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+              Text("Bank Account Information", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
               Spacer(modifier = Modifier.height(8.dp))
 
               OutlinedTextField(
@@ -175,7 +172,7 @@ fun ApplicationFlowScreen(
                 onValueChange = { holderName = it },
                 label = { Text("Account Holder Name") },
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
               )
               Spacer(modifier = Modifier.height(12.dp))
 
@@ -184,7 +181,7 @@ fun ApplicationFlowScreen(
                 onValueChange = { ifsc = it },
                 label = { Text("IFSC Code") },
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
               )
               Spacer(modifier = Modifier.height(12.dp))
 
@@ -194,7 +191,7 @@ fun ApplicationFlowScreen(
                 label = { Text("Bank Account Number") },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(16.dp)
               )
 
               Spacer(modifier = Modifier.height(24.dp))
@@ -206,67 +203,111 @@ fun ApplicationFlowScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(52.dp).testTag("next_to_kyc_button"),
                 shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = IndigoPrimary)
+                colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary)
               ) {
-                Text("Next: KYC Verification", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text("Next: KYC Documents", fontSize = 16.sp, fontWeight = FontWeight.Bold)
               }
             }
           }
         }
 
         2 -> {
-          Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-          ) {
-            Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-              Text("Step 2: KYC Verification", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = IndigoPrimary)
-              Spacer(modifier = Modifier.height(16.dp))
+          Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            // White progress card with rocket illustration & 3 min badge
+            Card(
+              modifier = Modifier.fillMaxWidth(),
+              shape = RoundedCornerShape(20.dp),
+              colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+              Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                  Row(verticalAlignment = Alignment.CenterVertically) {
+                    RocketIllustration(size = 40.dp)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text("KYC Verification", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                  }
+                  Surface(shape = RoundedCornerShape(8.dp), color = AmberHighlight) {
+                    Text("3 minutes", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp))
+                  }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                LinearProgressIndicator(
+                  progress = { 0.66f },
+                  modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                  color = AmberHighlight,
+                )
+              }
+            }
 
-              OutlinedTextField(
-                value = pan,
-                onValueChange = { pan = it.uppercase() },
-                label = { Text("PAN Card Number") },
-                modifier = Modifier.fillMaxWidth().testTag("input_pan"),
-                shape = RoundedCornerShape(12.dp)
-              )
+            Spacer(modifier = Modifier.height(16.dp))
 
-              Spacer(modifier = Modifier.height(16.dp))
+            // Selfie capture card
+            Card(
+              modifier = Modifier.fillMaxWidth(),
+              shape = RoundedCornerShape(20.dp),
+              colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+              Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("Face Recognition", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text("We will use your selfie to verify your identity.", fontSize = 12.sp, color = Color.Gray)
+                Spacer(modifier = Modifier.height(16.dp))
 
-              Text("Face Recognition & Selfie Capture", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-              Text("No glasses, no hats, no masks", fontSize = 12.sp, color = Color.Gray)
+                // Selfie Box with corner brackets & camera button
+                Surface(
+                  modifier = Modifier.size(200.dp, 120.dp),
+                  shape = RoundedCornerShape(16.dp),
+                  color = MaterialTheme.colorScheme.background,
+                  border = BorderStroke(2.dp, GreenAccent)
+                ) {
+                  Box(contentAlignment = Alignment.Center) {
+                    IconButton(onClick = {}) {
+                      Icon(Icons.Default.CameraAlt, contentDescription = "Camera", tint = GreenAccent, modifier = Modifier.size(36.dp))
+                    }
+                  }
+                }
 
-              Spacer(modifier = Modifier.height(12.dp))
-
-              Surface(
-                modifier = Modifier.size(120.dp),
-                shape = CircleShape,
-                color = TealAccent.copy(alpha = 0.2f)
-              ) {
-                Box(contentAlignment = Alignment.Center) {
-                  Icon(
-                    Icons.Default.CheckCircle,
-                    contentDescription = "Verified Selfie",
-                    tint = TealAccent,
-                    modifier = Modifier.size(64.dp)
-                  )
+                Spacer(modifier = Modifier.height(12.dp))
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
+                  Text("🚫 No glasses", fontSize = 11.sp, color = Color.Gray)
+                  Text("🚫 No hats", fontSize = 11.sp, color = Color.Gray)
+                  Text("🚫 No masks", fontSize = 11.sp, color = Color.Gray)
                 }
               }
+            }
 
-              Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-              Button(
-                onClick = {
-                  onSubmitKyc(pan)
-                  currentStep = 3
-                },
-                modifier = Modifier.fillMaxWidth().height(52.dp).testTag("submit_kyc_button"),
-                shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = IndigoPrimary)
-              ) {
-                Text("Submit KYC & Check Eligibility", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            // PAN Card section
+            Card(
+              modifier = Modifier.fillMaxWidth(),
+              shape = RoundedCornerShape(20.dp),
+              colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+              Column(modifier = Modifier.padding(20.dp)) {
+                Text("PAN Card", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Spacer(modifier = Modifier.height(12.dp))
+                OutlinedTextField(
+                  value = pan,
+                  onValueChange = { pan = it.uppercase() },
+                  label = { Text("PAN Number") },
+                  modifier = Modifier.fillMaxWidth().testTag("input_pan"),
+                  shape = RoundedCornerShape(16.dp)
+                )
               }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(
+              onClick = {
+                onSubmitKyc(pan)
+                currentStep = 3
+              },
+              modifier = Modifier.fillMaxWidth().height(52.dp).testTag("submit_kyc_button"),
+              shape = RoundedCornerShape(26.dp),
+              colors = ButtonDefaults.buttonColors(containerColor = NavyPrimary)
+            ) {
+              Text("Submit KYC & Check Eligibility", fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
           }
         }
@@ -274,13 +315,13 @@ fun ApplicationFlowScreen(
         else -> {
           Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
           ) {
             Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
               ShieldIllustration(size = 80.dp)
               Spacer(modifier = Modifier.height(16.dp))
-              Text("Congratulations!", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = TealAccent)
+              Text("Congratulations!", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = GreenAccent)
               Spacer(modifier = Modifier.height(8.dp))
               Text("Your credit limit has been approved.", fontSize = 14.sp, textAlign = TextAlign.Center)
 
@@ -290,7 +331,7 @@ fun ApplicationFlowScreen(
                 text = "₹1,50,000",
                 fontSize = 36.sp,
                 fontWeight = FontWeight.Bold,
-                color = IndigoPrimary,
+                color = NavyPrimary,
                 modifier = Modifier.testTag("approved_limit_result")
               )
 
@@ -303,7 +344,7 @@ fun ApplicationFlowScreen(
                 onClick = onFinishApplication,
                 modifier = Modifier.fillMaxWidth().height(52.dp).testTag("finish_app_button"),
                 shape = RoundedCornerShape(26.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = TealAccent)
+                colors = ButtonDefaults.buttonColors(containerColor = GreenAccent)
               ) {
                 Text("Go to Dashboard", fontSize = 16.sp, fontWeight = FontWeight.Bold)
               }

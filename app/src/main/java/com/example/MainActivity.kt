@@ -107,7 +107,8 @@ fun CreditNestApp(viewModel: CreditViewModel = viewModel()) {
         onFinishApplication = {
           navController.navigate("home") { popUpTo("home") { inclusive = true } }
         },
-        onBackClick = { navController.popBackStack() }
+        onBackClick = { navController.popBackStack() },
+        onNavigateContact = { navController.navigate("contact") }
       )
     }
 

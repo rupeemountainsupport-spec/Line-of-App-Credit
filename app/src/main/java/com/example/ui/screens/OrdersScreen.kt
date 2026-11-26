@@ -1,6 +1,5 @@
 package com.example.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
@@ -38,8 +36,8 @@ import androidx.compose.ui.unit.sp
 import com.example.data.Order
 import com.example.ui.components.WalletIllustration
 import com.example.ui.theme.AmberHighlight
-import com.example.ui.theme.IndigoPrimary
-import com.example.ui.theme.TealAccent
+import com.example.ui.theme.GreenAccent
+import com.example.ui.theme.NavyPrimary
 
 @Composable
 fun OrdersScreen(
@@ -62,7 +60,7 @@ fun OrdersScreen(
           selected = true,
           onClick = onNavigateOrders,
           icon = { Icon(Icons.Default.ReceiptLong, contentDescription = "Orders") },
-          label = { Text("Repay") },
+          label = { Text("Orders") },
           modifier = Modifier.testTag("nav_orders")
         )
         NavigationBarItem(
@@ -84,7 +82,7 @@ fun OrdersScreen(
         text = "My Orders",
         fontSize = 24.sp,
         fontWeight = FontWeight.Bold,
-        color = IndigoPrimary
+        color = NavyPrimary
       )
       Spacer(modifier = Modifier.height(16.dp))
 
@@ -99,7 +97,7 @@ fun OrdersScreen(
             WalletIllustration(size = 80.dp)
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-              text = "There are currently no orders.",
+              text = "Your order records will appear here.",
               fontSize = 16.sp,
               color = Color.Gray,
               modifier = Modifier.testTag("empty_orders_text")
@@ -141,13 +139,13 @@ fun OrderCard(order: Order, onClick: () -> Unit) {
           text = order.id,
           fontWeight = FontWeight.Bold,
           fontSize = 16.sp,
-          color = IndigoPrimary
+          color = NavyPrimary
         )
         Surface(
           shape = RoundedCornerShape(8.dp),
           color = when (order.status) {
             "Active" -> AmberHighlight.copy(alpha = 0.2f)
-            "Repaid" -> TealAccent.copy(alpha = 0.2f)
+            "Repaid" -> GreenAccent.copy(alpha = 0.2f)
             else -> Color.Red.copy(alpha = 0.2f)
           }
         ) {
@@ -157,7 +155,7 @@ fun OrderCard(order: Order, onClick: () -> Unit) {
             fontWeight = FontWeight.SemiBold,
             color = when (order.status) {
               "Active" -> Color(0xFFB45309)
-              "Repaid" -> TealAccent
+              "Repaid" -> GreenAccent
               else -> Color.Red
             },
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

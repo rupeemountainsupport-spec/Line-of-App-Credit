@@ -12,9 +12,9 @@ import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme =
   darkColorScheme(
-    primary = IndigoPrimary,
+    primary = NavyPrimary,
     onPrimary = SurfaceWhite,
-    secondary = TealAccent,
+    secondary = GreenAccent,
     onSecondary = SurfaceWhite,
     tertiary = AmberHighlight,
     background = DarkBackground,
@@ -27,9 +27,9 @@ private val DarkColorScheme =
 
 private val LightColorScheme =
   lightColorScheme(
-    primary = IndigoPrimary,
+    primary = NavyPrimary,
     onPrimary = SurfaceWhite,
-    secondary = TealAccent,
+    secondary = GreenAccent,
     onSecondary = SurfaceWhite,
     tertiary = AmberHighlight,
     background = SoftBackground,
@@ -43,7 +43,7 @@ private val LightColorScheme =
 @Composable
 fun MyApplicationTheme(
   darkTheme: Boolean = isSystemInDarkTheme(),
-  dynamicColor: Boolean = false, // false to preserve branding palette
+  dynamicColor: Boolean = false,
   content: @Composable () -> Unit,
 ) {
   val colorScheme =
